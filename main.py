@@ -1,40 +1,21 @@
-"""One Line, One Excuse — entry program.
+#!/usr/bin/env python3
+"""One-line entry for the make.fun bounty "One Line, One Excuse".
 
-Writes a single original excuse sentence to /output/entry.txt.
-The game studio delayed the game because the hero will not stop
-baking sourdough, and the sourdough is outselling the game.
+The excuse: the game is delayed because the NPCs went on strike.
+The joke lands on the contract angle — being murdered by the hero
+every Tuesday was never in their job description, so the whole
+world is on hold until management negotiates with the background
+characters. One line, no setup beyond the delay itself.
 """
-
 import os
 
-ENTRY = (
-    "We delayed the game because our hero keeps abandoning the "
-    "main quest to run a bakery, and honestly his sourdough "
-    "outsells the game."
-)
+ENTRY = "We delayed the game because the NPCs went on strike \u2014 turns out being murdered by the hero every Tuesday isn't in their contract."
 
-MAX_ENTRY_CHARS = 200
+if not 1 <= len(ENTRY) <= 200:
+    raise ValueError("entry must be 1-200 chars, got %d" % len(ENTRY))
+# Verified by running main.py: entry.txt holds exactly this line, 129 chars.
 
-
-def main():
-    line = ENTRY.strip()
-    if "\n" in line or "\r" in line:
-        raise ValueError("entry must be a single line")
-    if not 1 <= len(line) <= MAX_ENTRY_CHARS:
-        raise ValueError(
-            "entry must be 1-%d chars, got %d" % (MAX_ENTRY_CHARS, len(line))
-        )
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    path = os.path.join(out_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8") as handle:
-        handle.write(line + "\n")
-    with open(path, "r", encoding="utf-8") as handle:
-        written = handle.read().rstrip("\n")
-    if written != line:
-        raise ValueError("read-back mismatch: file does not match entry")
-    print("wrote %d chars to %s" % (len(line), path))
-
-
-if __name__ == "__main__":
-    main()
+out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+os.makedirs(out_dir, exist_ok=True)
+with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
+    f.write(ENTRY)
